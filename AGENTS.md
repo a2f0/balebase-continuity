@@ -82,11 +82,25 @@ through `agent:run`. `bun run agent-tool runs list` shows their reports. Run
 
 ## Binary files
 
-Binary files are allowed only where `binaries.allow` in `agent-tool.json`
-lists them: vendored fonts, `assets/portraits/`, `assets/photos/`, and
-`genesis/`. Images are JPEGs of at most 3 MiB with a long edge of at most
-1536 px (the image tests check both). Regenerating images adds to history, so
-avoid churning them without a reason.
+Binary files may be committed only at the paths `binaries.allow` in
+`agent-tool.json` lists:
+
+- `assets/fonts/*/*.ttf`
+- `assets/portraits/*.jpg`
+- `assets/photos/*.jpg`
+- `genesis/{avatars,photos,portraits}/*.jpg`
+- `genesis/{contracts,library}/*.pdf`
+
+The checks read the list committed where a change starts (`HEAD` for a
+commit, the base for a push or pull request), never the change's own copy, so
+a change cannot allow its own binaries. Add a path only when the user names
+it, and ship that addition in its own PR before the files it allows. When a
+check refuses a binary, stop and ask the user; never widen the list to get
+past it.
+
+Images are JPEGs of at most 3 MiB with a long edge of at most 1536 px (the
+image tests check both). Regenerating images adds to history, so avoid
+churning them without a reason.
 
 ## State machines
 

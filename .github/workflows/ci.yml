@@ -23,6 +23,8 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          # The pull request binaries check needs HEAD's first parent.
+          fetch-depth: 2
 
       - name: Set up Bun and ShellCheck
         uses: jdx/mise-action@f5be966e4a917d54244728e6a5fdcd1d93a35e6c # v5.2.6
@@ -41,6 +43,15 @@ jobs:
         env:
           BRANCH_NAME: ${{ github.head_ref }}
         run: bun run lint:branch-name "$BRANCH_NAME"
+
+      # On pull_request, checkout's HEAD is GitHub's merge commit, whose first
+      # parent is the base branch tip. HEAD^1..HEAD is exactly the pull
+      # request's changes, judged by the binaries.allow committed on the base,
+      # which the pull request cannot widen for itself. Depth 2 fetches that
+      # parent.
+      - name: Check pull request binaries
+        if: github.event_name == 'pull_request'
+        run: bun run agent-tool checks binaries --range HEAD^1..HEAD
 
       - name: Run static checks
         run: bun run check:fast

@@ -37,7 +37,8 @@ date. Portrait sidecars also carry hand-set `framing` (the head's center and
 chin-to-crown height, as fractions of the image), which genesis uses to cut
 avatars.
 
-Images are binary history. Binaries are allowed only under
-`assets/portraits/`, `assets/photos/`, `assets/fonts/`, and `genesis/`
-(`binaries.allow` in `agent-tool.json`), and the image tests keep each one a
-JPEG of at most 3 MiB.
+Images are binary history. `binaries.allow` in `agent-tool.json` admits them
+only as `assets/portraits/*.jpg`, `assets/photos/*.jpg`, and
+`genesis/{avatars,photos,portraits}/*.jpg`;
+[binary files](development.md#binary-files) lists every allowed path and how
+a new one is added. The image tests keep each image a JPEG of at most 3 MiB.
