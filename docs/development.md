@@ -34,6 +34,24 @@ Branch names use the same Conventional Commits types and 50-character limit as
 commit headers, with `main` exempt. Create one with
 `bun run agent-tool branch create <type>/<topic> --base main --remote origin`.
 
+## Binary files
+
+Binary files may be committed only at the paths `binaries.allow` in
+`agent-tool.json` lists:
+
+- `assets/fonts/*/*.ttf`
+- `assets/portraits/*.jpg`
+- `assets/photos/*.jpg`
+- `genesis/{avatars,photos,portraits}/*.jpg`
+- `genesis/{contracts,library}/*.pdf`
+
+`bun run lint:binary-files` checks them. `pre-commit` (`--staged`) and
+`check:fast` (`--all`) judge files by the list committed at `HEAD`. The push
+gate judges each pushed branch by the list where it meets `main`, and on pull
+requests CI's Lint job judges the pull request's changes by the list on its
+base. A change therefore cannot allow its own binaries: a new path ships in
+its own pull request, merged before the files it allows.
+
 ## Protection
 
 `main` is protected by the `protect-main` ruleset: no deletion or force-push,
