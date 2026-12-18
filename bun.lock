@@ -5,7 +5,7 @@
     "": {
       "name": "@a2f0/balebase-continuity",
       "devDependencies": {
-        "@a2f0/agent-tool": "0.1.94",
+        "@a2f0/agent-tool": "0.1.104",
         "@biomejs/biome": "2.6.4",
         "@commitlint/cli": "21.2.4",
         "@commitlint/config-conventional": "21.2.4",
@@ -23,7 +23,7 @@
     },
   },
   "packages": {
-    "@a2f0/agent-tool": ["@a2f0/agent-tool@0.1.94", "", { "dependencies": { "@resvg/resvg-wasm": "2.6.2" }, "bin": { "agent-tool": "src/index.ts" } }, "sha512-ZNTMWrEeZpBOlZuKsYC2GoZc//qKUdOEhn1dSoyATiE7Zl/0VuebP1epMBFmKlPv65g6xT8fhsA1BTMzUA3t4A=="],
+    "@a2f0/agent-tool": ["@a2f0/agent-tool@0.1.104", "", { "dependencies": { "@resvg/resvg-wasm": "2.6.2" }, "bin": { "agent-tool": "src/index.ts" } }, "sha512-vBeJr1a45BJ+GoMYWppKdJEGxd3M1uoWFJ50vH8mj9SgWaNjsIwe3kSDKey/m1yPrAVJ/o+8EABBLmfk+49/Tw=="],
 
     "@babel/code-frame": ["@babel/code-frame@7.29.7", "", { "dependencies": { "@babel/helper-validator-identifier": "^7.29.7", "js-tokens": "^4.0.0", "picocolors": "^1.1.1" } }, "sha512-Aup7aUOfpbAUg2ROOJN6Iw5f9DMBlzu0mIkm/malLQFN/YQgO48wCj0Kxa3sEHJvPVFg7siR+qRInwXd2qhQKw=="],
 
