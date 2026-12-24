@@ -4,7 +4,7 @@
   "description": "Canonical fictional people, equipment, and records rendered into the genesis data that seeds Balebase",
   "license": "UNLICENSED",
   "type": "module",
-  "packageManager": "bun@1.4.4",
+  "packageManager": "bun@1.5.0",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/a2f0/balebase-continuity.git"
@@ -55,19 +55,19 @@
     "*.md": "bun --bun x markdownlint-cli2 --fix"
   },
   "devDependencies": {
-    "@a2f0/agent-tool": "0.1.107",
-    "@biomejs/biome": "2.6.4",
-    "@commitlint/cli": "21.2.4",
-    "@commitlint/config-conventional": "21.2.4",
+    "@a2f0/agent-tool": "0.1.109",
+    "@biomejs/biome": "2.6.12",
+    "@commitlint/cli": "21.3.0",
+    "@commitlint/config-conventional": "21.3.0",
     "@ls-lint/ls-lint": "2.3.2",
     "@resvg/resvg-js": "2.6.2",
-    "@tsconfig/strictest": "2.0.8",
-    "@types/bun": "1.4.4",
+    "@tsconfig/strictest": "2.0.9",
+    "@types/bun": "1.5.0",
     "jpeg-js": "0.4.4",
-    "knip": "6.44.1",
-    "lint-staged": "17.6.0",
-    "markdownlint-cli2": "0.24.0",
-    "typescript": "7.0.2",
-    "wrangler": "4.151.3"
+    "knip": "6.58.0",
+    "lint-staged": "17.7.1",
+    "markdownlint-cli2": "0.25.0",
+    "typescript": "7.1.2",
+    "wrangler": "4.177.0"
   }
 }

@@ -17,23 +17,17 @@ inventories and validation results in the upgrade PR.
 Markdownlint owns Markdown formatting. Biome's Markdown formatter stays
 disabled because it would rewrite managed skills.
 
-The current Markdown toolchain has unresolved transitive advisories:
+The current Markdown toolchain has one unresolved transitive advisory:
+`micromark-extension-math` requires KaTeX `^0.16.0`, outside the
+[prototype-pollution gadget fix](https://github.com/KaTeX/KaTeX/security/advisories/GHSA-238p-pmpm-9mq7)
+in 0.18.2. Markdownlint uses math tokenization rather than KaTeX's HTML
+renderer, and the gallery does not render Markdown. Revisit when the math
+extension supports a fixed release; do not force a cross-minor override
+without testing its rendering API.
 
-- `markdownlint` pins `re2js` 2.8.6; the
-  [lookbehind denial of service](https://github.com/le0pard/re2js/security/advisories/GHSA-gg6h-894w-4m9c)
-  is fixed in 2.8.7. Markdownlint compiles its frontmatter expression without
-  the opt-in `LOOKBEHINDS` flag. Prefer an owner release carrying the fix;
-  an override needs focused frontmatter and rule-result regression coverage.
-- `micromark-extension-math` requires KaTeX `^0.16.0`, outside the
-  [prototype-pollution gadget fix](https://github.com/KaTeX/KaTeX/security/advisories/GHSA-238p-pmpm-9mq7)
-  in 0.18.2. Markdownlint uses math tokenization rather than KaTeX's HTML
-  renderer, and the gallery does not render Markdown. Revisit when the math
-  extension supports a fixed release; do not force a cross-minor override
-  without testing its rendering API.
-
-These packages are development dependencies, not part of the genesis data
-export. Keep reporting them in audits until the resolved graph is fixed;
-limited reachability is not a clean audit.
+KaTeX is a development dependency, not part of the genesis data export. Keep
+reporting it in audits until the resolved graph is fixed; limited reachability
+is not a clean audit.
 
 ## Wrangler
 
@@ -51,11 +45,20 @@ substitute. Preview and any separately authorized upload must use the same
 validated `dist/` artifact; this configuration has no custom build command.
 CI only checks the project and does not deploy it.
 
-The retained Miniflare pins `undici` 7.29.1. Its unresolved advisory set is
-fixed on that release line in
-[7.30.1](https://github.com/nodejs/undici/releases/tag/v7.30.1), including
-[the TLS-option validation bypass](https://github.com/nodejs/undici/security/advisories/GHSA-2m5v-pch6-74hx).
-Do not override its exact dependency independently of the deployment group.
-Revisit with a compatible Wrangler/Miniflare release, a complete real-account
-preview, and the final audit. The static gallery does not ship this Node
-client, but local development and deployment tooling still carries it.
+The current Wrangler and Miniflare pin `undici` 8.13.1 and `ws` 8.23.1, below
+the maintainers' fixes:
+
+- `undici` 8.14.1 fixes TLS validation bypasses, such as
+  [GHSA-fgj4-8x8v-fqhm](https://github.com/nodejs/undici/security/advisories/GHSA-fgj4-8x8v-fqhm),
+  cache disclosure, and denial of service.
+- `ws` 8.23.2 and 8.23.4 fix denial of service, such as
+  [GHSA-8862-65x6-997w](https://github.com/websockets/ws/security/advisories/GHSA-8862-65x6-997w).
+
+`bun audit` does not report these, so check the
+[undici](https://github.com/nodejs/undici/security/advisories) and
+[ws](https://github.com/websockets/ws/security/advisories) advisory lists as
+well before calling the graph clean. Do not override these exact dependencies
+independently of the deployment group. Revisit with a Wrangler and Miniflare
+release that pins fixed versions, a complete real-account preview, and the
+final audit. The static gallery does not ship these Node clients, but local
+development and deployment tooling still carries them.

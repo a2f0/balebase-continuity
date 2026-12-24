@@ -7,7 +7,7 @@ const config: KnipConfig = {
   // with it, even where only the enclosing type is imported elsewhere.
   ignoreExportsUsedInFile: { interface: true, type: true },
   // Run through `bun x` (in scripts and git hooks), which Knip does not trace.
-  ignoreDependencies: ["@commitlint/cli", "lint-staged", "markdownlint-cli2"],
+  ignoreDependencies: ["@commitlint/cli", "lint-staged"],
 };
 
 export default config;

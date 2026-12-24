@@ -233,10 +233,7 @@ export interface Contract {
 
 export type RequirementKind = "background_check" | "credit_check" | "form";
 export type RequirementStatus =
-  | "complete"
-  | "in_progress"
-  | "pending"
-  | "submitted";
+  "complete" | "in_progress" | "pending" | "submitted";
 
 /** An employee form or check the company asked a member to complete. */
 export interface Requirement {
