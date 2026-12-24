@@ -26,11 +26,7 @@ export interface Sidecar {
 }
 
 export type ImageStatus =
-  | "current"
-  | "edited"
-  | "missing"
-  | "stale"
-  | "unrecorded";
+  "current" | "edited" | "missing" | "stale" | "unrecorded";
 
 export function sha256(bytes: Uint8Array): string {
   return createHash("sha256").update(bytes).digest("hex");

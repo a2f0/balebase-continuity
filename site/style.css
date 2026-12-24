@@ -44,6 +44,10 @@ a {
   color: inherit;
   text-underline-offset: 0.2em;
 }
+nav a {
+  text-decoration: none;
+  color: var(--muted);
+}
 a:hover {
   color: var(--accent);
 }
@@ -118,10 +122,6 @@ nav {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem 1.25rem;
-}
-nav a {
-  text-decoration: none;
-  color: var(--muted);
 }
 .eyebrow {
   color: var(--muted);
