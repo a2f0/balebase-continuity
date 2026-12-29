@@ -19,15 +19,15 @@ genesis, and the test suite all require every image to be `current`.
 
 ## Generating and importing
 
-The `portrait-fidelity` and `photo-fidelity` skills, in `.agents/skills` for
-Codex and `.claude/skills` for Claude Code, are the procedures: generate with
-Codex's `image_gen` tool from `bun run images prompt <id>`, review against
-their bars, then import:
+The `image-fidelity` skill, in `.agents/skills` and `.claude/skills`, documents
+the multi-harness generation routes and review bars for portraits, equipment
+photos, and site photos. Print the prompt, generate and review the candidate,
+then import:
 
 ```sh
 bun run images prompt keisha-phone
 bun run images import keisha-phone ~/Downloads/keisha-phone.png \
-  --model codex-gpt-6-astra-xhigh --on 2026-11-02
+  --model codex-image-gen --on 2026-11-02
 bun run genesis
 ```
 
