@@ -2,9 +2,9 @@
 
 Resolve the GitHub repository with `gh repo view --json nameWithOwner`. Work on
 a feature branch, use conventional commits, and preserve unrelated edits. Never
-force-push, add attribution footers, or open GitHub issues unless requested.
-See [development guidance](docs/development.md) for setup, hooks, and
-[module layering](docs/development.md#module-layering) (enforced by Biome).
+force-push, rebase, or add attribution footers; open GitHub issues only when
+requested. See [development guidance](docs/development.md) for setup, hooks,
+and [module layering](docs/development.md#module-layering).
 
 ## Validation
 
@@ -54,7 +54,8 @@ builds/tests run `bun run agent-tool space --ensure 20 --apply` (else
   ([docs](docs/dependency-upgrades.md)); after bumping `@a2f0/agent-tool` or
   changing `permissions.executables`, run `bun run agents:sync` and update
   managed skill `ignores` in `.markdownlint-cli2.jsonc`.
-- Run `bun run agent-tool versions prepare "$BASE_OID"` before each review.
+- Integrate a moved base by merging the pinned base OID (never rebase), and run
+  `bun run agent-tool versions prepare "$BASE_OID"` before each review.
 - Merge with `node_modules/.bin/agent-tool pr merge "" <head> main` directly
   (`bun run` drops empty args); never `gh pr merge`. Run `bun run hooks:install`
   after resetting to `main`.
